@@ -56,6 +56,7 @@ a {
   z-index: 0;
   pointer-events: none;
   transform: translateZ(0);
+  filter: contrast(1.05) saturate(1.04) brightness(1.04);
 }
 
 /* Subtle edge vignette over canvas so portrait stays bright and clear while scrolling */
@@ -920,7 +921,7 @@ a {
 
   .canvas-scrim {
     background:
-      linear-gradient(180deg, rgba(8, 4, 6, 0.26) 0%, rgba(8, 4, 6, 0) 20%, rgba(8, 4, 6, 0.12) 55%, rgba(8, 4, 6, 0.46) 100%);
+      linear-gradient(180deg, rgba(8, 4, 6, 0.22) 0%, rgba(8, 4, 6, 0) 18%, rgba(8, 4, 6, 0.08) 55%, rgba(8, 4, 6, 0.36) 100%);
   }
 
   .hero {
