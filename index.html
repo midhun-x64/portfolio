@@ -14,13 +14,11 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="portrait-stage" aria-hidden="true">
-    <canvas id="canvas"></canvas>
-    <div class="canvas-scrim"></div>
-  </div>
+  <canvas id="canvas"></canvas>
+  <div class="canvas-scrim" aria-hidden="true"></div>
 
   <main class="page-content">
-    <!-- ROW 1: HERO (LEFT | OPEN CENTER | RIGHT) -->
+    <!-- SECTION 1: HERO -->
     <section class="hero container" aria-label="Introduction">
       <header class="hero-topbar">
         <div class="hero-role-stack">
@@ -33,7 +31,7 @@
         </div>
       </header>
 
-      <div class="split-row hero-grid">
+      <div class="hero-grid">
         <div class="hero-left">
           <p class="hero-greeting">Hello, I'm</p>
           <h1 class="hero-name">Midhun<br />Seemkumar</h1>
@@ -52,7 +50,7 @@
           </div>
         </div>
 
-        <div class="center-corridor" aria-hidden="true"></div>
+        <div class="hero-center-spacer" aria-hidden="true"></div>
 
         <div class="hero-right">
           <div class="hero-tagline">
@@ -78,95 +76,104 @@
       </div>
     </section>
 
-    <!-- ROW 2: SELECTED PROJECTS (LEFT) | OPEN CENTER | EDUCATION & SKILLS (RIGHT) -->
-    <section class="split-section container" aria-label="Selected Projects, Education, and Skills">
-      <div class="split-row split-row--top">
-        <!-- Left Rail: Selected Projects -->
-        <div class="rail-panel reveal">
-          <div class="section-header">
-            <h2 class="section-title">Selected Projects</h2>
-            <a class="section-link" href="https://github.com/midhun-x64" target="_blank" rel="noopener noreferrer">
-              <span>All Repos</span>
-              <span class="arrow-line" aria-hidden="true">&#8594;</span>
-            </a>
-          </div>
+    <!-- SECTION 2: SELECTED PROJECTS -->
+    <section class="section-band projects-section" aria-label="Selected Projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Selected Projects</h2>
+          <a class="section-link" href="https://github.com/midhun-x64" target="_blank" rel="noopener noreferrer">
+            <span>View All on GitHub</span>
+            <span class="arrow-line" aria-hidden="true">&#8594;</span>
+          </a>
+        </div>
 
-          <div class="projects-stack">
-            <a class="project-card" href="https://github.com/midhun-x64/Savesphere" target="_blank" rel="noopener noreferrer">
-              <div class="project-frame">
-                <div class="project-frame-top">
-                  <span class="project-badge">1st Prize • HACK KARMA 2026</span>
-                  <span class="project-stack">Flutter • Firebase</span>
-                </div>
+        <div class="projects-grid">
+          <a class="project-card reveal" href="https://github.com/midhun-x64/Savesphere" target="_blank" rel="noopener noreferrer">
+            <div class="project-frame">
+              <div class="project-frame-top">
+                <span class="project-badge">1st Prize • HACK KARMA 2026</span>
+                <span class="project-stack">Flutter • Firebase</span>
+              </div>
+              <div class="project-frame-body">
+                <h3 class="project-headline">SaveSphere</h3>
                 <p class="project-desc">
                   Energy and water monitoring platform with bill prediction, smart alerts, and automated conservation controls.
                 </p>
               </div>
-              <div class="project-meta">
-                <div class="project-meta-left">
-                  <span class="project-num">01</span>
-                  <div class="project-title-group">
-                    <h3>SaveSphere</h3>
-                    <p>Smart Energy &amp; Water Monitoring</p>
-                  </div>
+            </div>
+            <div class="project-meta">
+              <div class="project-meta-left">
+                <span class="project-num">01</span>
+                <div class="project-title-group">
+                  <h3>SaveSphere</h3>
+                  <p>Flutter &amp; Firebase App</p>
                 </div>
-                <span class="arrow-line" aria-hidden="true">&#8594;</span>
               </div>
-            </a>
+              <span class="arrow-line" aria-hidden="true">&#8594;</span>
+            </div>
+          </a>
 
-            <a class="project-card" href="https://github.com/midhun-x64/EduGrammar" target="_blank" rel="noopener noreferrer">
-              <div class="project-frame">
-                <div class="project-frame-top">
-                  <span class="project-badge">PROXPO 2026 Exhibition</span>
-                  <span class="project-stack">React • Flask • spaCy</span>
-                </div>
+          <a class="project-card reveal" href="https://github.com/midhun-x64/EduGrammar" target="_blank" rel="noopener noreferrer">
+            <div class="project-frame">
+              <div class="project-frame-top">
+                <span class="project-badge">PROXPO 2026 Exhibition</span>
+                <span class="project-stack">React • Flask • spaCy</span>
+              </div>
+              <div class="project-frame-body">
+                <h3 class="project-headline">EduGrammar</h3>
                 <p class="project-desc">
-                  NLP-powered grammar checking web application featuring interactive MCQ practice and progress tracking.
+                  NLP-powered grammar checking web application featuring interactive MCQ practice and learner progress tracking.
                 </p>
               </div>
-              <div class="project-meta">
-                <div class="project-meta-left">
-                  <span class="project-num">02</span>
-                  <div class="project-title-group">
-                    <h3>EduGrammar</h3>
-                    <p>English Enhancement Platform</p>
-                  </div>
+            </div>
+            <div class="project-meta">
+              <div class="project-meta-left">
+                <span class="project-num">02</span>
+                <div class="project-title-group">
+                  <h3>EduGrammar</h3>
+                  <p>React, Flask &amp; SQLite</p>
                 </div>
-                <span class="arrow-line" aria-hidden="true">&#8594;</span>
               </div>
-            </a>
+              <span class="arrow-line" aria-hidden="true">&#8594;</span>
+            </div>
+          </a>
 
-            <a class="project-card" href="https://github.com/midhun-x64/FleetFlow-Syntaxsquad" target="_blank" rel="noopener noreferrer">
-              <div class="project-frame">
-                <div class="project-frame-top">
-                  <span class="project-badge">Full-Stack Platform</span>
-                  <span class="project-stack">MERN Stack</span>
-                </div>
+          <a class="project-card reveal" href="https://github.com/midhun-x64/FleetFlow-Syntaxsquad" target="_blank" rel="noopener noreferrer">
+            <div class="project-frame">
+              <div class="project-frame-top">
+                <span class="project-badge">Full-Stack Platform</span>
+                <span class="project-stack">MongoDB • Express • React • Node</span>
+              </div>
+              <div class="project-frame-body">
+                <h3 class="project-headline">FleetFlow</h3>
                 <p class="project-desc">
                   Comprehensive fleet monitoring system with maintenance scheduling, trip management, and analytics dashboards.
                 </p>
               </div>
-              <div class="project-meta">
-                <div class="project-meta-left">
-                  <span class="project-num">03</span>
-                  <div class="project-title-group">
-                    <h3>FleetFlow</h3>
-                    <p>Fleet &amp; Logistics Management</p>
-                  </div>
+            </div>
+            <div class="project-meta">
+              <div class="project-meta-left">
+                <span class="project-num">03</span>
+                <div class="project-title-group">
+                  <h3>FleetFlow</h3>
+                  <p>MERN Analytics Suite</p>
                 </div>
-                <span class="arrow-line" aria-hidden="true">&#8594;</span>
               </div>
-            </a>
-          </div>
+              <span class="arrow-line" aria-hidden="true">&#8594;</span>
+            </div>
+          </a>
         </div>
+      </div>
+    </section>
 
-        <div class="center-corridor" aria-hidden="true"></div>
-
-        <!-- Right Rail: Education & Skills -->
-        <div class="rail-panel reveal">
+    <!-- SECTION 3: EDUCATION & SKILLS | EXPERIENCE | QUOTE -->
+    <section class="editorial-band" aria-label="Education, Skills, and Experience">
+      <div class="container editorial-grid">
+        <!-- Left Column: Education & Skills -->
+        <div class="editorial-col reveal">
           <h2 class="section-title">Education &amp; Skills</h2>
 
-          <div class="rail-block">
+          <div style="margin-top: 26px;">
             <p class="sub-label">Education</p>
             <div class="edu-block">
               <div class="edu-row">
@@ -211,14 +218,9 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ROW 3: EXPERIENCE (LEFT) | OPEN CENTER | QUOTE & ACHIEVEMENTS (RIGHT) -->
-    <section class="split-section container" aria-label="Experience, Quote, and Achievements">
-      <div class="split-row split-row--top">
-        <!-- Left Rail: Experience Timeline (01-05) -->
-        <div class="rail-panel reveal">
+        <!-- Middle Column: Experience (01-05 vertical timeline) -->
+        <div class="editorial-col reveal">
           <h2 class="section-title">Experience</h2>
 
           <div class="timeline-list">
@@ -265,7 +267,7 @@
               <div class="timeline-body">
                 <h3>ACM ASIET</h3>
                 <p class="timeline-role">Former Secretary • Sep 2025–Sep 2026</p>
-                <p class="timeline-desc">Organized workshops, hackathons, competitions &amp; cybersecurity outreach.</p>
+                <p class="timeline-desc">Organized workshops, hackathons, competitions, student engagement &amp; cybersecurity outreach.</p>
               </div>
             </article>
 
@@ -301,43 +303,29 @@
           </div>
         </div>
 
-        <div class="center-corridor" aria-hidden="true"></div>
-
-        <!-- Right Rail: Quote Card & Achievements -->
-        <div class="rail-stack reveal">
-          <aside class="rail-panel quote-col" aria-label="Quote and Leadership">
-            <div>
-              <div class="quote-mark" aria-hidden="true">&ldquo;</div>
-              <p class="quote-text">
-                Great software isn&rsquo;t just code that runs&mdash;it&rsquo;s thoughtful engineering that solves real problems and uplifts communities.
-              </p>
-              <div class="quote-signature">Midhun</div>
-            </div>
-
-            <div class="quote-footer">
-              <span>Leadership &amp; Outreach • Govt. UP School, Kalady</span>
-              <span>Certificate of Appreciation • Cybersecurity Awareness</span>
-              <span class="quote-plus" aria-hidden="true">+</span>
-            </div>
-          </aside>
-
-          <div class="rail-panel achievements-panel">
-            <p class="sub-label">Achievements &amp; Leadership</p>
-            <ul class="achievements-list">
-              <li><strong>First Prize:</strong> HACK KARMA 2026 National Level Hackathon</li>
-              <li><strong>Second Place:</strong> Medinova Ideathon 2026, ASIET</li>
-              <li><strong>Participant:</strong> HACKFIT 4.0 National Level Hackathon, FISAT</li>
-              <li><strong>Outreach:</strong> Former ACM Chapter Secretary; cybersecurity sessions at Govt. UP School, Kalady</li>
-            </ul>
+        <!-- Right Column: Crimson Quote & Outreach Card -->
+        <aside class="editorial-col quote-col reveal" aria-label="Quote and Leadership">
+          <div>
+            <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+            <p class="quote-text">
+              Great software isn&rsquo;t just code that runs&mdash;it&rsquo;s thoughtful engineering that solves real problems and uplifts communities.
+            </p>
+            <div class="quote-signature">Midhun</div>
           </div>
-        </div>
+
+          <div class="quote-footer">
+            <span>Leadership &amp; Outreach • Govt. UP School, Kalady</span>
+            <span>Certificate of Appreciation • Cybersecurity Awareness</span>
+            <span class="quote-plus" aria-hidden="true">+</span>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- ROW 4: LET'S WORK TOGETHER (LEFT) | OPEN CENTER | CONTACT LINKS (RIGHT) -->
-    <footer class="split-section split-section--footer container" aria-label="Contact">
-      <div class="split-row split-row--center">
-        <div class="rail-panel reveal">
+    <!-- SECTION 4: LET'S WORK TOGETHER -->
+    <footer class="contact-band" aria-label="Contact and Achievements">
+      <div class="container contact-grid">
+        <div class="reveal">
           <div class="contact-heading-wrap">
             <h2 class="contact-heading">Let&rsquo;s Work<br />Together</h2>
             <span class="star-glyph" aria-hidden="true">&#10022;</span>
@@ -357,9 +345,7 @@
           </div>
         </div>
 
-        <div class="center-corridor" aria-hidden="true"></div>
-
-        <div class="rail-panel contact-list reveal">
+        <div class="contact-list reveal">
           <a class="contact-row" href="mailto:midhunseemkumar@gmail.com">
             <span class="contact-icon" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -410,6 +396,16 @@
             <span>Kochi, Kerala, India</span>
           </div>
         </div>
+
+        <div class="achievements-panel reveal">
+          <p class="sub-label">Achievements &amp; Leadership</p>
+          <ul class="achievements-list">
+            <li><strong>First Prize:</strong> HACK KARMA 2026 National Level Hackathon</li>
+            <li><strong>Second Place:</strong> Medinova Ideathon 2026, ASIET</li>
+            <li><strong>Participant:</strong> HACKFIT 4.0 National Level Hackathon, FISAT</li>
+            <li><strong>Outreach:</strong> Former ACM Chapter Secretary; cybersecurity sessions at Govt. UP School, Kalady</li>
+          </ul>
+        </div>
       </div>
     </footer>
   </main>
@@ -419,7 +415,7 @@
       const FRAME_COUNT = 118;
       const SETTLE_EPSILON = 1e-4;
 
-      const isMobile = window.matchMedia("(max-width: 960px)").matches;
+      const isMobile = window.matchMedia("(max-width: 860px)").matches;
       const isTouch = window.matchMedia("(pointer: coarse)").matches;
       const isLowMemory = Boolean(navigator.deviceMemory && navigator.deviceMemory <= 4);
       const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -453,6 +449,7 @@
         const newWidth = canvas.clientWidth || window.innerWidth;
         const newHeight = canvas.clientHeight || window.innerHeight;
 
+        // Skip minor vertical resizes caused by mobile browser URL bar show/hide
         if (
           !force &&
           viewportWidth === newWidth &&
@@ -568,6 +565,7 @@
           return img;
         }
 
+        // Downscale decoded bitmaps on mobile/low-RAM devices to prevent tab OOM
         if (isMobile || isLowMemory) {
           const targetH = Math.min(720, Math.max(540, Math.round(window.innerHeight * Math.min(window.devicePixelRatio || 1, 1.5))));
           const targetW = Math.round((targetH * (img.naturalWidth || 1920)) / (img.naturalHeight || 1080));
@@ -706,7 +704,7 @@
               }
             }
           },
-          { threshold: 0.08 }
+          { threshold: 0.1 }
         );
         revealEls.forEach((el) => io.observe(el));
       } else {
