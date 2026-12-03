@@ -420,7 +420,7 @@
       const isLowMemory = Boolean(navigator.deviceMemory && navigator.deviceMemory <= 4);
       const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       let prefersReducedMotion = reducedMotionQuery.matches;
-      const DAMPING = isTouch ? 5.5 : 4.2;
+      const DAMPING = isTouch ? 14 : 10;
 
       const canvas = document.getElementById("canvas");
       const ctx = canvas.getContext("2d", { alpha: false });
@@ -693,155 +693,28 @@
         });
       }
 
-      function initAgenticAnimations() {
-        const colors = ["#df232b", "#a855f7", "#06b6d4", "#22c55e", "#f59e0b", "#ec4899"];
-        const labels = [
-          "LAYOUT.GRID",
-          "SAVESPHERE",
-          "EDUGRAMMAR",
-          "FLEETFLOW",
-          "SKILLS.STACK",
-          "EXPERIENCE",
-          "QUOTE.CARD",
-          "CONTACT.CTA",
-          "DIRECT.LINKS",
-          "AWARDS.LIST"
-        ];
-
-        document.querySelectorAll(".skill-chip").forEach((chip, i) => {
-          chip.style.setProperty("--chip-i", String(i));
-        });
-
-        document.querySelectorAll(".timeline-item").forEach((item, i) => {
-          item.style.setProperty("--item-i", String(i));
-        });
-
-        function createBlueprintOverlay(el, label, color) {
-          el.classList.add("bp-target");
-          el.style.setProperty("--bp-color", color);
-          const overlay = document.createElement("div");
-          overlay.className = "bp-overlay";
-          overlay.setAttribute("aria-hidden", "true");
-          overlay.innerHTML = `
-            <span class="bp-corner bp-corner--tl"></span>
-            <span class="bp-corner bp-corner--tr"></span>
-            <span class="bp-corner bp-corner--bl"></span>
-            <span class="bp-corner bp-corner--br"></span>
-            <div class="bp-cursor">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                <path d="M2 1.5L13.5 7.2L8.2 9.1L6.2 14.5L2 1.5Z" fill="${color}" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
-              </svg>
-              <span class="bp-cursor-tag">${label}</span>
-            </div>
-          `;
-          el.appendChild(overlay);
-          return overlay;
-        }
-
-        function triggerBlueprint(el, overlay, onTextReveal) {
-          if (prefersReducedMotion || !overlay) {
-            el.classList.add("is-visible");
-            if (onTextReveal) onTextReveal();
-            return;
-          }
-          requestAnimationFrame(() => {
-            el.classList.add("is-building");
-          });
-          setTimeout(() => {
-            el.classList.add("is-visible");
-            if (onTextReveal) onTextReveal();
-          }, 900);
-          setTimeout(() => {
-            el.classList.add("is-built");
-          }, 1450);
-          setTimeout(() => {
-            if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-          }, 2250);
-        }
-
-        const revealEls = document.querySelectorAll(".reveal");
-        const revealMeta = new Map();
-        revealEls.forEach((el, idx) => {
-          if (!prefersReducedMotion) {
-            const label = labels[idx % labels.length];
-            const color = colors[idx % colors.length];
-            revealMeta.set(el, createBlueprintOverlay(el, label, color));
-          }
-        });
-
-        if ("IntersectionObserver" in window && !prefersReducedMotion) {
-          const io = new IntersectionObserver(
-            (entries) => {
-              for (const entry of entries) {
-                if (entry.isIntersecting) {
-                  triggerBlueprint(entry.target, revealMeta.get(entry.target));
-                  io.unobserve(entry.target);
-                }
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !prefersReducedMotion) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
               }
-            },
-            { threshold: 0.1 }
-          );
-          revealEls.forEach((el) => io.observe(el));
-        } else {
-          revealEls.forEach((el) => el.classList.add("is-visible"));
-        }
-
-        // Animated Hero Stat Counters
-        function animateCounters() {
-          if (prefersReducedMotion) return;
-          document.querySelectorAll(".stat-value").forEach((el) => {
-            const target = parseInt(el.textContent.trim(), 10);
-            if (!Number.isFinite(target) || target <= 0) return;
-            const duration = 1350;
-            const start = performance.now();
-            el.textContent = "0";
-            function step(now) {
-              const t = Math.min(1, (now - start) / duration);
-              const eased = 1 - Math.pow(1 - t, 3);
-              el.textContent = String(Math.round(target * eased));
-              if (t < 1) requestAnimationFrame(step);
             }
-            requestAnimationFrame(step);
-          });
-        }
-
-        // Desktop Project Card Pointer Spotlight
-        if (!isTouch && !prefersReducedMotion) {
-          document.querySelectorAll(".project-frame").forEach((frame) => {
-            frame.addEventListener("pointermove", (e) => {
-              const rect = frame.getBoundingClientRect();
-              const x = ((e.clientX - rect.left) / rect.width) * 100;
-              const y = ((e.clientY - rect.top) / rect.height) * 100;
-              frame.style.setProperty("--mx", `${x.toFixed(1)}%`);
-              frame.style.setProperty("--my", `${y.toFixed(1)}%`);
-            });
-          });
-        }
-
-        // Hero Blueprint Animation (no intro splash; text fades in after wireframe sweeps)
-        const heroLeft = document.querySelector(".hero-left");
-        const heroRight = document.querySelector(".hero-right");
-
-        if (prefersReducedMotion) {
-          if (heroLeft) heroLeft.classList.add("is-visible");
-          if (heroRight) heroRight.classList.add("is-visible");
-        } else {
-          if (heroLeft) {
-            const o1 = createBlueprintOverlay(heroLeft, "HERO.INTRO", "#df232b");
-            triggerBlueprint(heroLeft, o1);
-          }
-          if (heroRight) {
-            const o2 = createBlueprintOverlay(heroRight, "METRICS.UI", "#a855f7");
-            triggerBlueprint(heroRight, o2, animateCounters);
-          }
-        }
+          },
+          { threshold: 0.1 }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
       }
 
       targetProgress = getScrollProgress();
       currentProgress = targetProgress;
       resizeCanvas(true);
       preloadAll();
-      initAgenticAnimations();
     })();
   </script>
 </body>
