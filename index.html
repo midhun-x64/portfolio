@@ -16,10 +16,6 @@
 <body>
   <canvas id="canvas"></canvas>
   <div class="canvas-scrim" aria-hidden="true"></div>
-  <div class="agent-intro" id="agentIntro" aria-hidden="true">
-    <canvas id="introCanvas"></canvas>
-    <div class="agent-intro-core">AI</div>
-  </div>
 
   <main class="page-content">
     <!-- SECTION 1: HERO -->
@@ -424,7 +420,7 @@
       const isLowMemory = Boolean(navigator.deviceMemory && navigator.deviceMemory <= 4);
       const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       let prefersReducedMotion = reducedMotionQuery.matches;
-      const DAMPING = isTouch ? 14 : 10;
+      const DAMPING = isTouch ? 5.5 : 4.2;
 
       const canvas = document.getElementById("canvas");
       const ctx = canvas.getContext("2d", { alpha: false });
@@ -742,17 +738,25 @@
           return overlay;
         }
 
-        function triggerBlueprint(el, overlay) {
-          if (prefersReducedMotion || !overlay) return;
+        function triggerBlueprint(el, overlay, onTextReveal) {
+          if (prefersReducedMotion || !overlay) {
+            el.classList.add("is-visible");
+            if (onTextReveal) onTextReveal();
+            return;
+          }
           requestAnimationFrame(() => {
             el.classList.add("is-building");
           });
           setTimeout(() => {
+            el.classList.add("is-visible");
+            if (onTextReveal) onTextReveal();
+          }, 900);
+          setTimeout(() => {
             el.classList.add("is-built");
-          }, 760);
+          }, 1450);
           setTimeout(() => {
             if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-          }, 1250);
+          }, 2250);
         }
 
         const revealEls = document.querySelectorAll(".reveal");
@@ -770,7 +774,6 @@
             (entries) => {
               for (const entry of entries) {
                 if (entry.isIntersecting) {
-                  entry.target.classList.add("is-visible");
                   triggerBlueprint(entry.target, revealMeta.get(entry.target));
                   io.unobserve(entry.target);
                 }
@@ -789,7 +792,7 @@
           document.querySelectorAll(".stat-value").forEach((el) => {
             const target = parseInt(el.textContent.trim(), 10);
             if (!Number.isFinite(target) || target <= 0) return;
-            const duration = 900;
+            const duration = 1350;
             const start = performance.now();
             el.textContent = "0";
             function step(now) {
@@ -815,115 +818,23 @@
           });
         }
 
-        // Hero Wireframe Snap + Intro Burst
+        // Hero Blueprint Animation (no intro splash; text fades in after wireframe sweeps)
         const heroLeft = document.querySelector(".hero-left");
         const heroRight = document.querySelector(".hero-right");
-        const introEl = document.getElementById("agentIntro");
-        const introCanvas = document.getElementById("introCanvas");
 
-        function revealHero() {
-          animateCounters();
-          if (!prefersReducedMotion && heroLeft && heroRight) {
+        if (prefersReducedMotion) {
+          if (heroLeft) heroLeft.classList.add("is-visible");
+          if (heroRight) heroRight.classList.add("is-visible");
+        } else {
+          if (heroLeft) {
             const o1 = createBlueprintOverlay(heroLeft, "HERO.INTRO", "#df232b");
-            const o2 = createBlueprintOverlay(heroRight, "METRICS.UI", "#a855f7");
             triggerBlueprint(heroLeft, o1);
-            triggerBlueprint(heroRight, o2);
+          }
+          if (heroRight) {
+            const o2 = createBlueprintOverlay(heroRight, "METRICS.UI", "#a855f7");
+            triggerBlueprint(heroRight, o2, animateCounters);
           }
         }
-
-        if (!introEl || !introCanvas || prefersReducedMotion || window.scrollY > 40) {
-          if (introEl) introEl.classList.add("is-done");
-          revealHero();
-          return;
-        }
-
-        const ictx = introCanvas.getContext("2d");
-        const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        introCanvas.width = Math.round(w * dpr);
-        introCanvas.height = Math.round(h * dpr);
-        ictx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const particleCount = isMobile ? 18 : 26;
-        const particles = Array.from({ length: particleCount }, (_, i) => {
-          const angle = (i / particleCount) * Math.PI * 2;
-          return {
-            angle,
-            radius: 42 + (i % 3) * 26,
-            speed: 1.4 + (i % 4) * 0.35,
-            burstSpeed: 280 + (i % 5) * 95,
-            color: colors[i % colors.length],
-            size: 7 + (i % 3) * 2
-          };
-        });
-
-        const startTime = performance.now();
-        const totalDuration = 1050;
-        let heroTriggered = false;
-
-        function drawCursorArrow(c, x, y, angle, size, color, alpha) {
-          c.save();
-          c.translate(x, y);
-          c.rotate(angle);
-          c.globalAlpha = alpha;
-          c.fillStyle = color;
-          c.shadowColor = color;
-          c.shadowBlur = 10;
-          c.beginPath();
-          c.moveTo(size, 0);
-          c.lineTo(-size * 0.7, -size * 0.55);
-          c.lineTo(-size * 0.35, 0);
-          c.lineTo(-size * 0.7, size * 0.55);
-          c.closePath();
-          c.fill();
-          c.restore();
-        }
-
-        function tickIntro(now) {
-          const elapsed = now - startTime;
-          const progress = Math.min(1, elapsed / totalDuration);
-          ictx.clearRect(0, 0, w, h);
-
-          const cx = w * 0.5;
-          const cy = h * 0.5;
-
-          for (const p of particles) {
-            let r;
-            let theta;
-            let alpha = 1;
-            if (progress < 0.45) {
-              const t = progress / 0.45;
-              theta = p.angle + t * p.speed;
-              r = p.radius * (0.65 + 0.35 * t);
-              alpha = Math.min(1, t * 2.2);
-            } else {
-              const t = (progress - 0.45) / 0.55;
-              const eased = t * t;
-              theta = p.angle + p.speed + t * 0.45;
-              r = p.radius + eased * p.burstSpeed;
-              alpha = Math.max(0, 1 - t * 1.15);
-            }
-            const px = cx + Math.cos(theta) * r;
-            const py = cy + Math.sin(theta) * r;
-            const heading = progress < 0.45 ? theta + Math.PI * 0.5 : theta;
-            drawCursorArrow(ictx, px, py, heading, p.size, p.color, alpha);
-          }
-
-          if (progress > 0.62 && !heroTriggered) {
-            heroTriggered = true;
-            introEl.classList.add("is-fading");
-            revealHero();
-          }
-
-          if (progress < 1) {
-            requestAnimationFrame(tickIntro);
-          } else {
-            introEl.classList.add("is-done");
-          }
-        }
-
-        requestAnimationFrame(tickIntro);
       }
 
       targetProgress = getScrollProgress();
