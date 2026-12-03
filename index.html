@@ -458,7 +458,7 @@
           return;
         }
 
-        const maxDpr = isMobile ? 1.5 : 2;
+        const maxDpr = newWidth <= 860 ? 1.5 : 2;
         const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
         viewportWidth = newWidth;
         viewportHeight = newHeight;
@@ -670,6 +670,12 @@
         },
         { passive: true }
       );
+
+      window.addEventListener("pageshow", () => {
+        targetProgress = getScrollProgress();
+        currentProgress = targetProgress;
+        resizeCanvas(true);
+      });
 
       if (typeof reducedMotionQuery.addEventListener === "function") {
         reducedMotionQuery.addEventListener("change", (e) => {
