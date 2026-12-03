@@ -1,8 +1,8 @@
 :root {
   --bg-dark: #080406;
-  --surface-glass: rgba(8, 4, 6, 0.48);
-  --surface-card: rgba(12, 6, 9, 0.62);
-  --surface-red: linear-gradient(155deg, rgba(138, 14, 24, 0.72) 0%, rgba(44, 6, 11, 0.68) 55%, rgba(92, 10, 18, 0.72) 100%);
+  --surface-glass: rgba(8, 4, 6, 0.22);
+  --surface-card: rgba(10, 5, 8, 0.38);
+  --surface-red: linear-gradient(155deg, rgba(138, 14, 24, 0.48) 0%, rgba(44, 6, 11, 0.44) 55%, rgba(92, 10, 18, 0.48) 100%);
   --accent: #df232b;
   --accent-soft: rgba(223, 35, 43, 0.25);
   --text-primary: #f4f1ee;
@@ -58,15 +58,15 @@ a {
   transform: translateZ(0);
 }
 
-/* Subtle global vignette over canvas so text remains legible without hiding animation */
+/* Subtle edge vignette over canvas so portrait stays bright and clear while scrolling */
 .canvas-scrim {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(8, 4, 6, 0.72) 0%, rgba(8, 4, 6, 0.14) 36%, rgba(8, 4, 6, 0.14) 64%, rgba(8, 4, 6, 0.74) 100%),
-    linear-gradient(180deg, rgba(8, 4, 6, 0.45) 0%, rgba(8, 4, 6, 0.05) 25%, rgba(8, 4, 6, 0.28) 70%, rgba(8, 4, 6, 0.76) 100%);
+    linear-gradient(90deg, rgba(8, 4, 6, 0.46) 0%, rgba(8, 4, 6, 0) 32%, rgba(8, 4, 6, 0) 68%, rgba(8, 4, 6, 0.46) 100%),
+    linear-gradient(180deg, rgba(8, 4, 6, 0.26) 0%, rgba(8, 4, 6, 0) 20%, rgba(8, 4, 6, 0) 78%, rgba(8, 4, 6, 0.32) 100%);
 }
 
 /* Main Content Layer */
@@ -74,6 +74,7 @@ a {
   position: relative;
   z-index: 1;
   width: 100%;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
 }
 
 .container {
@@ -290,9 +291,7 @@ a {
    ========================= */
 .section-band {
   border-top: 1px solid var(--border-hairline);
-  background: var(--surface-glass);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: linear-gradient(90deg, rgba(8, 4, 6, 0.42) 0%, rgba(8, 4, 6, 0.14) 50%, rgba(8, 4, 6, 0.42) 100%);
 }
 
 .projects-section {
@@ -474,9 +473,7 @@ a {
    ========================= */
 .editorial-band {
   border-top: 1px solid var(--border-hairline);
-  background: var(--surface-glass);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: linear-gradient(90deg, rgba(8, 4, 6, 0.42) 0%, rgba(8, 4, 6, 0.14) 50%, rgba(8, 4, 6, 0.42) 100%);
 }
 
 .editorial-grid {
@@ -692,9 +689,7 @@ a {
    ========================= */
 .contact-band {
   border-top: 1px solid var(--border-hairline);
-  background: linear-gradient(180deg, rgba(8, 4, 6, 0.54) 0%, rgba(8, 4, 6, 0.42) 100%);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: linear-gradient(90deg, rgba(8, 4, 6, 0.44) 0%, rgba(8, 4, 6, 0.16) 50%, rgba(8, 4, 6, 0.44) 100%);
   padding-block: clamp(56px, 8vw, 96px);
 }
 
@@ -817,7 +812,7 @@ a {
 
 .achievements-panel {
   border: 1px solid var(--border-hairline);
-  background: rgba(12, 6, 9, 0.58);
+  background: rgba(10, 5, 8, 0.36);
   padding: clamp(20px, 2.4vw, 28px);
 }
 
@@ -897,19 +892,15 @@ a {
 }
 
 @media (max-width: 860px) {
-  /* Disable costly per-frame backdrop blur over live canvas on mobile GPUs */
   .section-band,
   .editorial-band,
   .contact-band {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(8, 4, 6, 0.64);
+    background: rgba(8, 4, 6, 0.28);
   }
 
   .canvas-scrim {
     background:
-      linear-gradient(180deg, rgba(8, 4, 6, 0.45) 0%, rgba(8, 4, 6, 0.05) 22%, rgba(8, 4, 6, 0.48) 50%, rgba(8, 4, 6, 0.82) 100%),
-      radial-gradient(circle at 50% 24%, transparent 32%, rgba(8, 4, 6, 0.55) 100%);
+      linear-gradient(180deg, rgba(8, 4, 6, 0.26) 0%, rgba(8, 4, 6, 0) 20%, rgba(8, 4, 6, 0.12) 55%, rgba(8, 4, 6, 0.46) 100%);
   }
 
   .hero {
